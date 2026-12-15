@@ -15,10 +15,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache:
-            "pnpm" # GitHub automatically caches the pnpm store
-            # The cache key uses pnpm-lock.yaml, so it
-            # refreshes automatically when dependencies change
+          cache: "pnpm" # The lockfile determines when the pnpm cache is refreshed.
 
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec vitest run
