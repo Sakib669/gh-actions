@@ -18,5 +18,5 @@ jobs:
         run: echo "This runs only on PRs"
 
       - name: Main branch only
-        if: github.ref == 'ref/heads/main'
+        if: github.ref == 'refs/heads/main'
         run: echo "This runs only on main"
