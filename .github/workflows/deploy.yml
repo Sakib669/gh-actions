@@ -8,19 +8,19 @@ on:
 
 jobs:
   test:
-  runs-on: ubuntu_latest
-  steps:
-    - uses: actions/checkout@v4
-    - uses: pnpm/action-setup@v4
-      with:
-        version: 10
-    - uses: actions/setup-node@v4
-      with:
-        version: 22
-        chache: "pnpm"
+    runs-on: ubuntu_latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          version: 22
+          chache: "pnpm"
 
-    - run: pnpm install --frozen-lockfile
-    - run: pnpm exec vitest run
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec vitest run
 
   deploy:
     needs: test
