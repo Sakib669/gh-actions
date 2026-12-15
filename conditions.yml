@@ -1,0 +1,22 @@
+name: Conditional Workflow
+
+on: [push, pull_request]
+
+job:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@4
+
+      - name: Deploy on push
+        if: github.event_name == 'push'
+        run: echo "This runs only on push"
+
+      - name: PR checks
+        if: github.event_name == 'pull_request'
+        run: echo "This runs only on PRs"
+
+      - name: Main branch only
+        if: github.ref == 'ref/heads/main'
+        run: echo "This runs only on main"

@@ -1,0 +1,34 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+  runs-on: ubuntu_latest
+  steps:
+    - uses: actions/checkout@v4
+    - uses: pnpm/action-setup@v4
+      with:
+        version: 10
+    - uses: actions/setup-node@v4
+      with:
+        version: 22
+        chache: "pnpm"
+
+    - run: pnpm install --frozen-lockfile
+    - run: pnpm exec vitest run
+
+  deploy:
+    needs: test
+    runs-on: ubuntu_latest
+
+    if: github.ref == 'ref/heads/main' && github.event_name == 'push'
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy to production
+        run: echo "Deploying to production"
