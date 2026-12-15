@@ -81,12 +81,12 @@ The project consists of separate workflow examples, so preserving each file is m
 | `deploy.yml` | Test and placeholder deployment result | Push and pull request to `main`; deploy requires its local test job, push event, and `refs/heads/main` |
 | `matrix.yml` | Test result for each runtime | Push and pull request to `main`, Node.js matrix `[20, 22]` |
 | `pipeline.yml` | Build, test, and placeholder deployment result | Push to `main`; deploy requires its local test job and `refs/heads/main` |
-| pnpm and Vitest setup | Dependency install and test result | `pnpm@10.34.10`, `vitest@4.0.0`, committed `pnpm-lock.yaml`, and `pnpm exec vitest run` |
+| pnpm and Vitest setup | Dependency install and test result | `pnpm@10.34.10`, `vitest@4.1.12`, committed `pnpm-lock.yaml`, and `pnpm exec vitest run` |
 
 **Key invariants**:
 - Workflow files remain separate and keep their current purpose.
 - Workflow actions use `actions/checkout@v4`, `actions/setup-node@v4`, and `pnpm/action-setup@v4`.
-- All pnpm workflows select pnpm `10.34.10`; Vitest is pinned to `4.0.0`, which supports both Node.js 20 and 22.
+- All pnpm workflows select pnpm `10.34.10`; Vitest is pinned to `4.1.12`, which supports both Node.js 20 and 22.
 - Only `matrix.yml` uses the Node.js 20 and 22 matrix.
 - Set up pnpm before configuring pnpm caching, and key the cache from `pnpm-lock.yaml`.
 - The six workflows keep these triggers: `ci.yml`, `deploy.yml`, and `matrix.yml` run on pushes and pull requests to `main`; `ci-caching.yml` and `conditions.yml` run on pushes and pull requests; `pipeline.yml` runs on pushes to `main`.
@@ -109,7 +109,7 @@ The project consists of separate workflow examples, so preserving each file is m
 1. Initialize Git on `main`, confirm an existing Git identity is available, and commit the existing files plus this approved spec as the baseline, satisfies **AC-1**.
 2. Move all six workflows into `.github/workflows/` as one focused correction, satisfies **AC-2**.
 3. Correct workflow structure, action identifiers and inputs, runner labels, and branch conditions in separate focused commits, satisfies **AC-2** and **AC-3**.
-4. Add the pnpm manifest with pnpm `10.34.10` and Vitest `4.0.0`, generate the lockfile, and add one Node.js compatibility test, satisfies **AC-4**.
+4. Add the pnpm manifest with pnpm `10.34.10` and Vitest `4.1.12`, generate the lockfile, and add one Node.js compatibility test, satisfies **AC-4**.
 5. Verify every workflow with `actionlint`, run the test on Node.js 20 and 22, and confirm the final commit history on local `main`, satisfies **AC-1**, **AC-2**, **AC-4**, **AC-5**, and **AC-6**.
 
 ## Consequences
