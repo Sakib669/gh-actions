@@ -1,7 +1,7 @@
 # 0001. Make the GitHub Actions workflows runnable
 
 **Date**: 2026-12-15
-**Status**: Proposed
+**Status**: Accepted
 
 ## Summary
 
