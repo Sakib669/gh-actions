@@ -41,3 +41,13 @@ jobs:
         with:
           name: coverage
           path: coverage/
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download coverage report
+        uses: actions/download-artifact@v4
+        with:
+          name: coverage
+          path: coverage/
