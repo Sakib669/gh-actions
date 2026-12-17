@@ -35,12 +35,23 @@ jobs:
         run: pnpm exec vitest run
 
       - name: Run tests with coverage
-        run : pnpm exec vitest run --coverage
+        run: pnpm exec vitest run --coverage
       - name: Upload coverage report
         uses: actions/upload-artifact@v4
         with:
           name: coverage
           path: coverage/
+
+      - name: Deploy to server
+        run: pnpm run deploy
+        env:
+          # Pass the secret as an environment variable
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+
+      - name: Some action that needs a token
+        uses: some/action@v1
+        with:
+          token: ${{ secrets.MY_TOKEN }}
 
   deploy:
     needs: test
