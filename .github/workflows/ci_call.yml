@@ -1,0 +1,15 @@
+# .github/workflows/ci.yml
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  run-tests:
+    # Call the template workflow
+    uses: my-username/my-repo/.github/workflows/shared-ci.yml@main
+    with:
+      node-version: '22'
