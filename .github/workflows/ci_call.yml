@@ -1,4 +1,3 @@
-# .github/workflows/ci.yml
 name: CI
 
 on:
@@ -9,7 +8,6 @@ on:
 
 jobs:
   run-tests:
-    # Call the template workflow
-    uses: my-username/my-repo/.github/workflows/shared-ci.yml@main
+    uses: ./.github/workflows/workflow_call.yml
     with:
       node-version: '22'
