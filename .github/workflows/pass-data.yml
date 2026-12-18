@@ -1,0 +1,24 @@
+name: Pass Data Between Jobs
+
+on: push
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      app-version: ${{steps.get-version.outputs.version}}
+    steps:
+
+      - uses: actions/checkout@v4
+      - name: Get version from package.json
+        id: get-version
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show version from previous job
+        run: echo "App version is ${{ needs.build.outputs.app-version }}"
